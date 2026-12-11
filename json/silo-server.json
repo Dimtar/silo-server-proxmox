@@ -1,0 +1,51 @@
+{
+  "name": "Silo Server",
+  "slug": "silo-server",
+  "categories": [
+    13
+  ],
+  "date_created": "2026-12-10",
+  "type": "ct",
+  "platforms": ["pve"],
+  "updateable": true,
+  "privileged": false,
+  "architectures": ["amd64", "arm64"],
+  "interface_port": 8090,
+  "documentation": "https://siloserver.org/docs",
+  "website": "https://siloserver.org/",
+  "repository": "https://github.com/Silo-Server/silo-server",
+  "logo": "https://raw.githubusercontent.com/Silo-Server/silo-server/main/web/public/silo-icon-128.webp",
+  "description": "Silo is a self-hosted media server for films, series, audiobooks, ebooks, podcasts and manga. It streams to its own web and native apps, transcodes on the fly, and offers Jellyfin- and Audiobookshelf-compatible APIs for existing clients.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/silo-server.sh",
+      "config_path": "/opt/silo-server.env",
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "hdd": 32,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Open the web interface right after installing and create the administrator: until you do, anyone who can reach the port can complete the setup.",
+      "type": "warning"
+    },
+    {
+      "text": "Back up SECRET_KEY from /opt/silo-server.env separately from the database. Without it, stored API keys and other encrypted secrets cannot be recovered.",
+      "type": "warning"
+    },
+    {
+      "text": "Bind-mount your media into the container (for example at /mnt/media) and add that path as a library.",
+      "type": "info"
+    }
+  ]
+}
